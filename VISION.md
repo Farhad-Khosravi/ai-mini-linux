@@ -1,0 +1,1 @@
+The script's long-term goal is to become a reliable, portable, read-only Linux system information tool that is easy to audit and extend. It is for Linux users, students and administrators who need a quick, trustworthy overview of their system. It must not collect secrets, modify the system, execute untrusted commands or expose sensitive personal data.
