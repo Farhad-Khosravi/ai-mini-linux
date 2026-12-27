@@ -15,11 +15,27 @@ YELLOW='\033[0;33m'
 XX='\033[0m'
 
 # Rensa skärmen och visa banner / Clear screen and display banner
-clear
+if [ -t 1 ]; then
+  BANNER_YELLOW="$YELLOW"
+  BANNER_GREEN="$GREEN"
+  BANNER_RESET="$XX"
+else
+  BANNER_YELLOW=''
+  BANNER_GREEN=''
+  BANNER_RESET=''
+fi
+
+printf '%b%s\n' "$BANNER_YELLOW" '######    #######    ######    #####    ##    ##'
+printf '%b%s\n' "$BANNER_GREEN"  '##   ##   ##        ##        ##   ##   ###   ##'
+printf '%b%s\n' "$BANNER_GREEN"  '##   ##   ##        ##        ##   ##   ####  ##'
+printf '%b%s\n' "$BANNER_GREEN"  '######    #####     ##        ##   ##   ## ## ##'
+printf '%b%s\n' "$BANNER_GREEN"  '## ##     ##        ##        ##   ##   ##  ####'
+printf '%b%s\n' "$BANNER_GREEN"  '##  ##    ##        ##        ##   ##   ##   ###'
+printf '%b%s\n' "$BANNER_YELLOW" '##   ##   #######    ######    #####    ##    ##'
+printf '%b' "$BANNER_RESET"
 echo -e "${YELLOW}****************************************************************"
 echo "  RECON – Linux System Information"
 echo "  Insamling av systeminformation / System information gathering"
-echo "  Körs av / Executed by: $USER"
 echo "  Datum / Date: $(date '+%Y-%m-%d %H:%M:%S')"
 echo -e "****************************************************************${XX}"
 
@@ -68,7 +84,11 @@ echo
 echo -e "\n${GREEN}[+] 4. PROCESSER OCH PROGRAMVARA / PROCESSES AND SOFTWARE${XX}"
 
 echo "SSH-relaterade processer / SSH-related processes:"
-ps aux | grep '[s]sh'
+if command -v pgrep >/dev/null 2>&1; then
+  pgrep -l ssh
+else
+  echo "pgrep not found; skipping SSH-related process listing."
+fi
 echo
 
 echo "Installerad Sudo-version / Installed Sudo version:"
