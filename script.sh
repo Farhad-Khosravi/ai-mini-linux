@@ -75,7 +75,11 @@ echo
 echo -e "\n${GREEN}[+] 4. PROCESSER OCH PROGRAMVARA / PROCESSES AND SOFTWARE${XX}"
 
 echo "SSH-relaterade processer / SSH-related processes:"
-ps aux | grep '[s]sh'
+if command -v pgrep >/dev/null 2>&1; then
+  pgrep -l ssh
+else
+  echo "pgrep not found; skipping SSH-related process listing."
+fi
 echo
 
 echo "Installerad Sudo-version / Installed Sudo version:"
