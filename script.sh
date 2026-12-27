@@ -16,6 +16,13 @@ XX='\033[0m'
 
 # Rensa skärmen och visa banner / Clear screen and display banner
 clear
+echo -e "${GREEN}"
+echo "  ____  _____ ____ ___  _   _ "
+echo " |  _ \\| ____/ ___/ _ \\| \\ | |"
+echo " | |_) |  _|| |  | | | |  \\| |"
+echo " |  _ <| |__| |__| |_| | |\\  |"
+echo " |_| \\_\\_____\\____\\___/|_| \\_|"
+echo -e "${XX}"
 echo -e "${YELLOW}****************************************************************"
 echo "  RECON – Linux System Information"
 echo "  Insamling av systeminformation / System information gathering"
