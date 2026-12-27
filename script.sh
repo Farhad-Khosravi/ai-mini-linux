@@ -15,18 +15,27 @@ YELLOW='\033[0;33m'
 XX='\033[0m'
 
 # Rensa skärmen och visa banner / Clear screen and display banner
-clear
-echo -e "${GREEN}"
-echo "  ____  _____ ____ ___  _   _ "
-echo " |  _ \\| ____/ ___/ _ \\| \\ | |"
-echo " | |_) |  _|| |  | | | |  \\| |"
-echo " |  _ <| |__| |__| |_| | |\\  |"
-echo " |_| \\_\\_____\\____\\___/|_| \\_|"
-echo -e "${XX}"
+if [ -t 1 ]; then
+  BANNER_YELLOW="$YELLOW"
+  BANNER_GREEN="$GREEN"
+  BANNER_RESET="$XX"
+else
+  BANNER_YELLOW=''
+  BANNER_GREEN=''
+  BANNER_RESET=''
+fi
+
+printf '%b%s\n' "$BANNER_YELLOW" '######    #######    ######    #####    ##    ##'
+printf '%b%s\n' "$BANNER_GREEN"  '##   ##   ##        ##        ##   ##   ###   ##'
+printf '%b%s\n' "$BANNER_GREEN"  '##   ##   ##        ##        ##   ##   ####  ##'
+printf '%b%s\n' "$BANNER_GREEN"  '######    #####     ##        ##   ##   ## ## ##'
+printf '%b%s\n' "$BANNER_GREEN"  '## ##     ##        ##        ##   ##   ##  ####'
+printf '%b%s\n' "$BANNER_GREEN"  '##  ##    ##        ##        ##   ##   ##   ###'
+printf '%b%s\n' "$BANNER_YELLOW" '##   ##   #######    ######    #####    ##    ##'
+printf '%b' "$BANNER_RESET"
 echo -e "${YELLOW}****************************************************************"
 echo "  RECON – Linux System Information"
 echo "  Insamling av systeminformation / System information gathering"
-echo "  Körs av / Executed by: $USER"
 echo "  Datum / Date: $(date '+%Y-%m-%d %H:%M:%S')"
 echo -e "****************************************************************${XX}"
 
